@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ping</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <button id="btnPing">Ping</button>
+
+      <div id="result">
+        <strong>Kết quả:</strong>
+        <p>err: <span id="resErr"></span></p>
+        <p>message: <span id="resMsg"></span></p>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("btnPing").addEventListener("click", async () => {
+        try {
+          const response = await fetch("http://localhost:1337/api/ping", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          });
+
+          const data = await response.json();
+          const resultDiv = document.getElementById("result");
+
+          document.getElementById("resErr").textContent = data.err;
+          document.getElementById("resMsg").textContent = data.message;
+          resultDiv.style.display = "block";
+        } catch (error) {
+          console.error("Lỗi gọi API:", error);
+        }
+      });
+    </script>
+  </body>
+</html>
